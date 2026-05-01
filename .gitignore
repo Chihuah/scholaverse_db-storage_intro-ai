@@ -1,0 +1,19 @@
+# 環境變數
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# 資料（圖片 + 資料庫）
+data/
+
+# Claude Code 本機設定
+.claude/
+
+# IDE
+.vscode/
+.idea/
