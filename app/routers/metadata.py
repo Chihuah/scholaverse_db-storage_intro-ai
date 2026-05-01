@@ -59,6 +59,7 @@ async def get_metadata(card_id: int):
         backend_used=_safe_col(meta_row, "backend_used", default="local"),
         cloud_model=_safe_col(meta_row, "cloud_model"),
         cloud_mode=_safe_col(meta_row, "cloud_mode"),
+        cloud_quality=_safe_col(meta_row, "cloud_quality"),
         fallback_from_cloud=bool(_safe_col(meta_row, "fallback_from_cloud", default=0)),
         cloud_error=_safe_col(meta_row, "cloud_error"),
         reference_card_id=_safe_col(meta_row, "reference_card_id"),

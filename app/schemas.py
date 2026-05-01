@@ -50,6 +50,7 @@ class MetadataResponse(BaseModel):
     backend_used: str = "local"
     cloud_model: str | None = None
     cloud_mode: str | None = None
+    cloud_quality: str | None = None
     fallback_from_cloud: bool = False
     cloud_error: str | None = None
     reference_card_id: int | None = None
