@@ -81,8 +81,11 @@ async def upload_image(
                     """
                     INSERT OR REPLACE INTO generation_metadata
                         (card_id, student_id, prompt, model_name, lora_used, seed, steps,
-                         cfg_scale, width, height, generation_time_ms, generated_at, created_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+                         cfg_scale, width, height, generation_time_ms, generated_at,
+                         backend_used, cloud_model, cloud_mode, fallback_from_cloud,
+                         cloud_error, reference_card_id, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                            ?, ?, ?, ?, ?, ?, datetime('now'))
                     """,
                     (
                         card_id_int,
@@ -97,6 +100,12 @@ async def upload_image(
                         meta.get("height"),
                         meta.get("generation_time_ms"),
                         meta.get("generated_at"),
+                        meta.get("backend_used") or "local",
+                        meta.get("cloud_model"),
+                        meta.get("cloud_mode"),
+                        1 if meta.get("fallback_from_cloud") else 0,
+                        meta.get("cloud_error"),
+                        meta.get("reference_card_id"),
                     ),
                 )
 

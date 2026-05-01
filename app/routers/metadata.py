@@ -56,5 +56,20 @@ async def get_metadata(card_id: int):
         dimensions=dimensions,
         generation_time_ms=meta_row["generation_time_ms"],
         generated_at=meta_row["generated_at"],
+        backend_used=_safe_col(meta_row, "backend_used", default="local"),
+        cloud_model=_safe_col(meta_row, "cloud_model"),
+        cloud_mode=_safe_col(meta_row, "cloud_mode"),
+        fallback_from_cloud=bool(_safe_col(meta_row, "fallback_from_cloud", default=0)),
+        cloud_error=_safe_col(meta_row, "cloud_error"),
+        reference_card_id=_safe_col(meta_row, "reference_card_id"),
         images=images,
     )
+
+
+def _safe_col(row, key: str, default=None):
+    """Tolerate older rows without the cloud columns (defensive)."""
+    try:
+        value = row[key]
+    except (IndexError, KeyError):
+        return default
+    return default if value is None else value

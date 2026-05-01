@@ -46,6 +46,13 @@ class MetadataResponse(BaseModel):
     dimensions: DimensionsInfo | None = None
     generation_time_ms: int | None = None
     generated_at: str | None = None
+    # Cloud-generation metadata (Phase 1a+)
+    backend_used: str = "local"
+    cloud_model: str | None = None
+    cloud_mode: str | None = None
+    fallback_from_cloud: bool = False
+    cloud_error: str | None = None
+    reference_card_id: int | None = None
     images: dict[str, ImageFile] = {}
 
 
